@@ -1,0 +1,4 @@
+# environment, verifier, red_team.py, build_dataset.py: Python 3.10+ standard library only (sqlite3)
+# generate.py:
+requests>=2.31        # --backend ollama
+google-genai>=1.0     # --backend gemini (needs GEMINI_API_KEY in submission/.env)

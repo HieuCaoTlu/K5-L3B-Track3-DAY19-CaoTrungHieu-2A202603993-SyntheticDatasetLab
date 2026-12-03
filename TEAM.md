@@ -6,10 +6,10 @@ Hai phần: **environment** (task + verifier) và **dataset** (sinh → chấm �
 
 ## Thông tin nhóm
 
-- Tên nhóm (`TenNhom`, không dấu, không khoảng trắng):
-- Lớp: `L3A` / `L3B`
-- Nơi nộp (repo, notebook hoặc thư mục; hình thức tự do, miễn người khác mở ra và hiểu được):
-- Task nhóm chọn:
+- Tên nhóm (`TenNhom`, không dấu, không khoảng trắng): `Humanity`
+- Lớp: `L3B`
+- Nơi nộp (repo, notebook hoặc thư mục; hình thức tự do, miễn người khác mở ra và hiểu được): thư mục [`submission/`](submission/) trong repo này, đọc [`submission/README.md`](submission/README.md) trước
+- Task nhóm chọn: Text-to-SQL trên DB SQLite bán hàng nhỏ sinh từ seed; verifier chạy SQL của model (read-only) trên DB thấy được **và 2 DB ẩn**, so với SQL tham chiếu
 
 ## Thành viên
 
@@ -23,7 +23,7 @@ Vai do nhóm tự chia theo hai phần của lab:
 
 | STT | Họ và tên | MSSV | Vai |
 | --: | --------- | ---- | --- |
-|   1 |           |      |     |
+|   1 | Cao Trung Hiếu | 2A202603993 | Cả ba phần: environment, verifier + red team, dataset + README |
 |   2 |           |      |     |
 |   3 |           |      |     |
 
@@ -31,16 +31,29 @@ Vai do nhóm tự chia theo hai phần của lab:
 
 Mỗi thành viên tự viết một mục bên dưới (chép mẫu, đổi tiêu đề thành họ tên không dấu và MSSV, ví dụ `## NguyenVanAn-20241234`).
 
-## HoVaTen-MSSV
+## CaoTrungHieu-2A202603993
+
+Email: 26ai.hieuct@vinuni.edu.vn
 
 ### Phần việc phụ trách
 
-Phần 1 (environment, verifier) hay phần 2 (sinh, chấm, lọc), và file nào.
+Cả hai phần (nhóm một người).
+- Phần 1: [`submission/sqlenv/`](submission/sqlenv/) (`db.py`, `tasks.py`, `env.py`, `verifier.py`) và [`submission/red_team.py`](submission/red_team.py).
+- Phần 2: [`submission/generate.py`](submission/generate.py), [`submission/build_dataset.py`](submission/build_dataset.py), [`submission/data/`](submission/data/) và [`submission/README.md`](submission/README.md).
 
 ### Đóng góp cụ thể
 
-Task làm gì và verifier kiểm điều kiện nào. Ca đã thử lừa: verifier chấm gì, vá thế nào nếu lách được. Nếu phụ trách dataset: sinh bao nhiêu, giữ bao nhiêu, vì sao loại. Nếu dùng AI coding assistant, ghi một dòng ở đây và trong README.
+- **Task:** Text-to-SQL trên DB SQLite bán hàng sinh từ seed, gồm 19 template câu hỏi (12 cơ bản, 7 khó).
+- **Verifier:** SQL chỉ được một lệnh, chỉ đọc (authorizer), có giới hạn bước và số dòng. Kết quả phải khớp SQL tham chiếu trên DB thấy được, cộng thêm 2 DB ẩn ngẫu nhiên và 2 DB ẩn "biên".
+- **Thử lừa verifier:**
+  - 19 exploit viết tay. Verifier ngây thơ cho lọt 7 (hardcode đáp án, trùng dòng, sai thứ tự…); verifier cuối chỉ cho qua 2 ca cố ý cho qua.
+  - Mutation test 860 câu SQL sai. Số câu bị bắt tăng từ 621 lên 699 sau 2 bản vá: ép có giá trùng, và thêm DB biên.
+  - Đọc các mẫu bị loại thì phát hiện verifier tự sai: đánh FAIL khi đáp án tham chiếu là NULL. Đã vá bằng cách chỉ chọn DB biên có đáp án xác định.
+- **Dataset:** `gemini-3.5-flash-lite` chạy 76 task × 4 lượt = 304 lượt, được 294 PASS và 10 FAIL. Giữ 148 mẫu PASS sau khi khử trùng, 10 mẫu bị loại có kèm lý do, 10 cặp DPO.
 
 ### Bằng chứng
 
-Đường dẫn file hoặc mã commit. Một lệnh hoặc một lần chạy người khác tính lại được (số sinh, số giữ, số loại). Phần chưa chạy: ghi đúng tình trạng trong mục này và trong README.
+- Số dataset (304 / 294 / 10 / 148), tính lại không cần API key: `cd submission && python build_dataset.py data/runs_gemini-3.5-flash-lite.jsonl --outdir data/dataset`
+- Số red-team: `python red_team.py`
+- Log thô: [`submission/data/runs_gemini-3.5-flash-lite.jsonl`](submission/data/runs_gemini-3.5-flash-lite.jsonl)
+- Chưa làm: so sánh với model thứ hai, train thử trên dataset.

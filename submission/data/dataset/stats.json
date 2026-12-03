@@ -1,0 +1,63 @@
+{
+ "inputs": [
+  "data/runs_gemini-3.5-flash-lite.jsonl"
+ ],
+ "models": [
+  "gemini-3.5-flash-lite"
+ ],
+ "attempts": 304,
+ "tasks": 76,
+ "pass": 294,
+ "fail": 10,
+ "pass_rate": 0.967,
+ "kept_unique_pass": 148,
+ "dropped_duplicate_pass": 146,
+ "rejected": 10,
+ "dpo_pairs": 10,
+ "tasks_by_outcome": {
+  "all_pass": 70,
+  "mixed": 6
+ },
+ "fail_reasons": {
+  "wrong_row_count": 7,
+  "sql_error": 2,
+  "wrong_on_hidden_db": 1
+ },
+ "pass_rate_by_template": {
+  "above_avg_spenders": "16/16",
+  "avg_price": "16/16",
+  "best_growth_month": "15/16",
+  "busiest_month": "16/16",
+  "cancel_rate_city": "16/16",
+  "city_counts": "16/16",
+  "count_city": "16/16",
+  "days_to_first_order": "16/16",
+  "dense_rank_qty": "16/16",
+  "first_order_cancelled": "11/16",
+  "max_order_gap": "16/16",
+  "median_price": "16/16",
+  "multi_category": "12/16",
+  "never_ordered": "16/16",
+  "orders_status_month": "16/16",
+  "revenue_category": "16/16",
+  "second_price": "16/16",
+  "top_customers": "16/16",
+  "unsold_products": "16/16"
+ },
+ "by_model": {
+  "gemini-3.5-flash-lite": {
+   "attempts": 304,
+   "pass": 294,
+   "fail_reasons": {
+    "wrong_row_count": 7,
+    "sql_error": 2,
+    "wrong_on_hidden_db": 1
+   }
+  }
+ },
+ "by_model_and_template_set": {
+  "gemini-3.5-flash-lite / basic": "188/192",
+  "gemini-3.5-flash-lite / hard": "106/112"
+ },
+ "verdict_changed_vs_log": 7
+}
