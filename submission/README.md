@@ -1,6 +1,6 @@
 # LAB 19 · Text-to-SQL có verifier chạy trên DB ẩn
 
-Cao Trung Hiếu · 2A202603993 · nhóm `Humanity` · L3B (làm một mình)
+Cao Trung Hiếu · 2A202603993 · L3B · làm cá nhân
 
 ## Task và environment
 
